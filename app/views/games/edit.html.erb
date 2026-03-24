@@ -1,0 +1,10 @@
+<% content_for :title, "Edit #{@game.title} — Retro Game Collector" %>
+
+<div class="mb-4">
+  <h1 class="h2 fw-bold"><i class="bi bi-pencil-square text-warning me-2"></i>Edit Game</h1>
+  <p class="text-muted small mb-0">Editing: <span class="text-light"><%= @game.title %></span></p>
+</div>
+
+<div class="p-4 rounded" style="background:#111;border:1px solid #2d2d4e">
+  <%= render "form", game: @game %>
+</div>

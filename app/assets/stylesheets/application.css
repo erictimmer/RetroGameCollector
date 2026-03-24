@@ -1,0 +1,269 @@
+/*
+ * Retro Game Collector - Custom Styles
+ */
+
+body {
+  background-color: #111;
+  min-height: 100vh;
+}
+
+/* Game cards */
+.game-card {
+  background: #1a1a2e;
+  border: 1px solid #2d2d4e;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(220, 53, 69, 0.3);
+  border-color: #dc3545;
+}
+
+.game-card .cover-art {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #0d0d1a;
+}
+
+.cover-art-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+  color: #444;
+  font-size: 3rem;
+}
+
+/* Show page large cover */
+.cover-art-large {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.cover-art-large-placeholder {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+  color: #444;
+  font-size: 5rem;
+  border-radius: 8px;
+}
+
+/* Condition badges */
+.badge-condition-Mint            { background-color: #0f5132; color: #d1e7dd; }
+.badge-condition-Near-Mint       { background-color: #155724; color: #c3e6cb; }
+.badge-condition-Very-Good       { background-color: #084298; color: #cfe2ff; }
+.badge-condition-Good            { background-color: #664d03; color: #fff3cd; }
+.badge-condition-Fair            { background-color: #6c3a00; color: #ffe5b4; }
+.badge-condition-Poor            { background-color: #842029; color: #f8d7da; }
+
+/* Detail table */
+.detail-table td:first-child {
+  color: #adb5bd;
+  width: 40%;
+  white-space: nowrap;
+}
+
+/* Form styling */
+.form-control, .form-select {
+  background-color: #1a1a2e;
+  border-color: #2d2d4e;
+  color: #f8f9fa;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: #1a1a2e;
+  border-color: #dc3545;
+  color: #f8f9fa;
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control::placeholder {
+  color: #555;
+}
+
+.form-label {
+  color: #adb5bd;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Cover art preview */
+#cover-art-preview {
+  max-width: 160px;
+  border-radius: 6px;
+  border: 2px solid #2d2d4e;
+}
+
+/* =====================
+   Light Mode
+   ===================== */
+[data-theme="light"] body {
+  background-color: #eeeee8 !important;
+  color: #0a0a0a !important;
+}
+
+[data-theme="light"] .navbar {
+  background-color: #d8d8d0 !important;
+  border-bottom-color: #b0b0a8 !important;
+}
+
+[data-theme="light"] .navbar-brand {
+  color: #c0392b !important;
+}
+
+[data-theme="light"] .nav-link {
+  color: #111 !important;
+}
+
+[data-theme="light"] .game-card {
+  background: #fafaf6;
+  border-color: #b0b0a0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+[data-theme="light"] .game-card:hover {
+  box-shadow: 0 6px 20px rgba(192, 57, 43, 0.25);
+  border-color: #c0392b;
+}
+
+[data-theme="light"] .game-card .fw-semibold {
+  color: #0a0a0a !important;
+}
+
+[data-theme="light"] .cover-art-placeholder {
+  background: linear-gradient(135deg, #e8e8e4 0%, #f0f0ec 100%);
+  color: #bbb;
+}
+
+[data-theme="light"] .cover-art-large-placeholder {
+  background: linear-gradient(135deg, #e8e8e4 0%, #f0f0ec 100%);
+  color: #bbb;
+}
+
+[data-theme="light"] .stat-card {
+  background: #fafaf6;
+  border-color: #b0b0a0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+[data-theme="light"] .filter-bar {
+  background: #fafaf6;
+  border-color: #b0b0a0;
+}
+
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select {
+  background-color: #fafaf6;
+  border-color: #999990;
+  color: #0a0a0a;
+}
+
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] .form-select:focus {
+  background-color: #fafaf6;
+  border-color: #c0392b;
+  color: #1a1a1a;
+  box-shadow: 0 0 0 0.25rem rgba(192, 57, 43, 0.2);
+}
+
+[data-theme="light"] .form-control::placeholder {
+  color: #aaa;
+}
+
+[data-theme="light"] .form-label {
+  color: #222;
+}
+
+[data-theme="light"] .detail-table td:first-child {
+  color: #333;
+}
+
+[data-theme="light"] .table-dark {
+  --bs-table-bg: transparent;
+  --bs-table-color: #0a0a0a;
+  --bs-table-striped-color: #0a0a0a;
+  color: #0a0a0a;
+}
+
+[data-theme="light"] footer {
+  border-top-color: #b0b0a0 !important;
+}
+
+[data-theme="light"] .btn-outline-secondary {
+  color: #111;
+  border-color: #999990;
+}
+
+[data-theme="light"] .text-muted {
+  color: #444 !important;
+}
+
+[data-theme="light"] .stat-label {
+  color: #111;
+}
+
+[data-theme="light"] .text-light {
+  color: #0a0a0a !important;
+}
+
+[data-theme="light"] .p-3.rounded,
+[data-theme="light"] div[style*="background:#1a1a2e"] {
+  background: #fafaf6 !important;
+  border-color: #b0b0a0 !important;
+}
+
+[data-theme="light"] .p-4.rounded {
+  background: #fafaf6 !important;
+  border-color: #b0b0a0 !important;
+}
+
+[data-theme="light"] .input-group-text {
+  background-color: #e0e0d8 !important;
+  border-color: #999990 !important;
+  color: #111 !important;
+}
+
+[data-theme="light"] code.text-light {
+  color: #111 !important;
+}
+
+/* Stats bar */
+.stat-card {
+  background: #1a1a2e;
+  border: 1px solid #2d2d4e;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+}
+
+.stat-card .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #dc3545;
+}
+
+.stat-card .stat-label {
+  font-size: 0.8rem;
+  color: #adb5bd;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Search / filter bar */
+.filter-bar {
+  background: #1a1a2e;
+  border: 1px solid #2d2d4e;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}

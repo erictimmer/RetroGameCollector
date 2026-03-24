@@ -1,0 +1,10 @@
+<% content_for :title, "Add Game — Retro Game Collector" %>
+
+<div class="mb-4">
+  <h1 class="h2 fw-bold"><i class="bi bi-plus-circle text-danger me-2"></i>Add New Game</h1>
+  <p class="text-muted small mb-0">Add a game to your retro collection</p>
+</div>
+
+<div class="p-4 rounded" style="background:#111;border:1px solid #2d2d4e">
+  <%= render "form", game: @game %>
+</div>

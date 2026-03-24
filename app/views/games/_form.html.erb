@@ -1,0 +1,170 @@
+<%= form_with(model: game, html: { enctype: "multipart/form-data" }) do |form| %>
+  <% if game.errors.any? %>
+    <div class="alert alert-danger">
+      <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle me-1"></i><%= pluralize(game.errors.count, "error") %> prevented this game from being saved:</h6>
+      <ul class="mb-0 ps-3">
+        <% game.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-4">
+    <%# Left column: Cover art %>
+    <div class="col-12 col-md-4 col-lg-3">
+      <div class="p-3 rounded" style="background:#1a1a2e;border:1px solid #2d2d4e">
+        <h6 class="text-muted text-uppercase mb-3" style="font-size:0.75rem;letter-spacing:0.08em">Cover Art</h6>
+
+        <% if game.cover_art.attached? %>
+          <div class="text-center mb-3">
+            <%= image_tag game.cover_art.variant(resize_to_limit: [200, 260]), id: "cover-art-preview", class: "img-fluid rounded", alt: "Cover art preview" %>
+          </div>
+          <div class="form-check mb-3">
+            <%= form.check_box :cover_art, { class: "form-check-input" }, "" %>
+            <%= form.label :cover_art, "Remove current cover art", class: "form-check-label text-muted small" %>
+          </div>
+        <% else %>
+          <div class="text-center mb-3">
+            <img id="cover-art-preview" src="" class="img-fluid rounded d-none" alt="Cover art preview">
+            <div id="cover-art-empty" class="cover-art-large-placeholder mx-auto" style="max-width:160px;font-size:3rem">
+              <i class="bi bi-image"></i>
+            </div>
+          </div>
+        <% end %>
+
+        <%= form.label :cover_art, "Upload Image", class: "form-label" %>
+        <%= form.file_field :cover_art, class: "form-control form-control-sm", accept: "image/*",
+              id: "cover_art_input",
+              data: { action: "change->cover-preview#show" } %>
+        <div class="form-text text-muted">JPG, PNG, WebP, GIF</div>
+      </div>
+    </div>
+
+    <%# Right column: Game details %>
+    <div class="col-12 col-md-8 col-lg-9">
+      <%# Section: Basic Info %>
+      <h6 class="text-muted text-uppercase mb-3" style="font-size:0.75rem;letter-spacing:0.08em">Game Info</h6>
+      <div class="row g-3 mb-4">
+        <div class="col-12">
+          <%= form.label :title, "Title *", class: "form-label" %>
+          <%= form.text_field :title, class: "form-control", placeholder: "e.g. Super Mario Bros.", required: true %>
+        </div>
+        <div class="col-12 col-sm-6">
+          <%= form.label :console, "Console *", class: "form-label" %>
+          <%= form.select :console,
+                options_for_select([["Select a console…", ""]] + Game::CONSOLES, game.console),
+                {}, class: "form-select", required: true %>
+        </div>
+        <div class="col-12 col-sm-6">
+          <%= form.label :genre, "Genre", class: "form-label" %>
+          <%= form.select :genre,
+                options_for_select([["Select a genre…", ""]] + Game::GENRES, game.genre),
+                {}, class: "form-select" %>
+        </div>
+        <div class="col-12 col-sm-6">
+          <%= form.label :developer, "Developer", class: "form-label" %>
+          <%= form.text_field :developer, class: "form-control", placeholder: "e.g. Nintendo R&D4" %>
+        </div>
+        <div class="col-12 col-sm-6">
+          <%= form.label :publisher, "Publisher", class: "form-label" %>
+          <%= form.text_field :publisher, class: "form-control", placeholder: "e.g. Nintendo" %>
+        </div>
+        <div class="col-6 col-sm-4">
+          <%= form.label :release_year, "Release Year", class: "form-label" %>
+          <%= form.number_field :release_year, class: "form-control", placeholder: "e.g. 1985", min: 1971, max: Date.current.year %>
+        </div>
+        <div class="col-6 col-sm-4">
+          <%= form.label :region, "Region", class: "form-label" %>
+          <%= form.select :region,
+                options_for_select([["Select…", ""]] + Game::REGIONS, game.region),
+                {}, class: "form-select" %>
+        </div>
+        <div class="col-6 col-sm-4">
+          <%= form.label :rating, "ESRB Rating", class: "form-label" %>
+          <%= form.select :rating,
+                options_for_select([["Select…", ""]] + Game::RATINGS, game.rating),
+                {}, class: "form-select" %>
+        </div>
+      </div>
+
+      <hr style="border-color:#2d2d4e">
+
+      <%# Section: Condition & Acquisition %>
+      <h6 class="text-muted text-uppercase mb-3 mt-3" style="font-size:0.75rem;letter-spacing:0.08em">Condition &amp; Acquisition</h6>
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6">
+          <%= form.label :condition, "Condition", class: "form-label" %>
+          <%= form.select :condition,
+                options_for_select([["Select condition…", ""]] + Game::CONDITIONS, game.condition),
+                {}, class: "form-select" %>
+        </div>
+        <div class="col-12 col-sm-6">
+          <%= form.label :completeness, "Completeness", class: "form-label" %>
+          <%= form.select :completeness,
+                options_for_select([["Select…", ""]] + Game::COMPLETENESS, game.completeness),
+                {}, class: "form-select" %>
+        </div>
+        <div class="col-6 col-sm-4">
+          <%= form.label :price_paid, "Price Paid ($)", class: "form-label" %>
+          <div class="input-group">
+            <span class="input-group-text bg-dark text-muted border-secondary">$</span>
+            <%= form.text_field :price_paid, class: "form-control", placeholder: "0.00" %>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4">
+          <%= form.label :estimated_value, "Est. Value ($)", class: "form-label" %>
+          <div class="input-group">
+            <span class="input-group-text bg-dark text-muted border-secondary">$</span>
+            <%= form.text_field :estimated_value, class: "form-control", placeholder: "0.00" %>
+          </div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <%= form.label :acquired_on, "Acquired On", class: "form-label" %>
+          <%= form.date_field :acquired_on, class: "form-control" %>
+        </div>
+        <div class="col-12 col-sm-6">
+          <%= form.label :serial_number, "Serial / SKU Number", class: "form-label" %>
+          <%= form.text_field :serial_number, class: "form-control", placeholder: "e.g. NES-SM-USA" %>
+        </div>
+      </div>
+
+      <hr style="border-color:#2d2d4e">
+
+      <%# Section: Description & Notes %>
+      <h6 class="text-muted text-uppercase mb-3 mt-3" style="font-size:0.75rem;letter-spacing:0.08em">Description &amp; Notes</h6>
+      <div class="row g-3 mb-4">
+        <div class="col-12">
+          <%= form.label :description, "Game Description", class: "form-label" %>
+          <%= form.textarea :description, class: "form-control", rows: 4, placeholder: "Brief description of the game…" %>
+        </div>
+        <div class="col-12">
+          <%= form.label :personal_notes, "Personal Notes", class: "form-label" %>
+          <%= form.textarea :personal_notes, class: "form-control", rows: 3,
+                placeholder: "Where you got it, memories, condition details, etc." %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 justify-content-end mt-3 pt-3" style="border-top:1px solid #2d2d4e">
+    <%= link_to "Cancel", games_path, class: "btn btn-outline-secondary" %>
+    <%= form.submit game.new_record? ? "Add to Collection" : "Save Changes",
+          class: "btn btn-danger px-4" %>
+  </div>
+<% end %>
+
+<script>
+  document.getElementById("cover_art_input")?.addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const preview = document.getElementById("cover-art-preview");
+      const empty   = document.getElementById("cover-art-empty");
+      if (preview) { preview.src = ev.target.result; preview.classList.remove("d-none"); }
+      if (empty)   { empty.classList.add("d-none"); }
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
